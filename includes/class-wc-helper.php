@@ -88,6 +88,12 @@ class WC_Elepay_Helper {
         $codeReq->setAmount((integer)$order->get_total());
         $codeReq->setCurrency($order->get_currency());
         $codeReq->setFrontUrl($frontUrl);
+        // Lets elepay identify which plugin the payment came from; the keys are shared with the other elepay plugins
+        $codeReq->setMetadata([
+            'client' => 'woocommerce',
+            'clientVersion' => WC_VERSION,
+            'pluginVersion' => WC_ELEPAY_VERSION,
+        ]);
         WC_Elepay_Logger::log('[createCode] request: ' . $codeReq);
         /** @var CodeApi $codeApi */
         $codeApi = new CodeApi(null, self::get_elepay_sdk_config());
